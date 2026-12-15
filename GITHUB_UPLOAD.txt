@@ -1,0 +1,21 @@
+TARІKH сайтын GitHub-қа жүктеу
+================================
+
+1. GitHub-та жаңа repository ашыңыз. Атауы: tarikh
+2. Repository-ді Public етіп таңдасаңыз, кодқа сілтемені кез келген адам аша алады.
+3. ZIP ішіндегі tarikh бумасын компьютерге шығарыңыз.
+4. PowerShell ашып, сайт бумасына өтіңіз. Мысалы:
+   cd C:\xampp\htdocs\tarikh
+5. Мына командаларды ретімен орындаңыз:
+   git init
+   git add .
+   git commit -m "Update TARIKH history website"
+   git branch -M main
+   git remote add origin https://github.com/USERNAME/tarikh.git
+   git push -u origin main
+6. USERNAME орнына GitHub логиніңізді жазыңыз.
+7. Репозиторий сілтемесі: https://github.com/USERNAME/tarikh
+
+МАҢЫЗДЫ:
+GitHub Pages PHP және MySQL-ды орындамайды. Бұл жоба XAMPP/PHP/MySQL серверін қажет етеді.
+GitHub репозиторий сілтемесі кодты бөлісуге жарайды. Сайттың өзі интернетте ашылуы үшін PHP + MySQL қолдайтын хостингке орналастыру қажет.

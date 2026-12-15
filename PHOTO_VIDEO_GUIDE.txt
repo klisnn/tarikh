@@ -1,0 +1,32 @@
+TARIKH — ФОТО ЖӘНЕ ВИДЕО БӨЛІМІ
+
+1) ХАНДАРДЫҢ БЕЙНЕЛЕРІ
+Хандарға қатысты суреттердің тізімі config/khans_photos.php файлында сақталған.
+Осы файлдағы url — суреттің интернеттегі мекенжайы.
+caption — суреттің астында көрсетілетін түсіндірме.
+source — суреттің дереккөз беті.
+
+Ескерту: Керей хан, Жәнібек хан және Тәуке ханға қатысты кейбір визуалдар портрет емес, музейлік бұйым, монета немесе тарихи құжат. Себебі барлық ерте ханның замандас портреті сақталмаған. Оларды шынайы фотосурет деп көрсету дұрыс емес.
+
+2) ГАЛЕРЕЯҒА СУРЕТ ҚОСУ
+Файлдарды assets/images/ папкасына көшіріңіз. Содан кейін pages/gallery.php ішіндегі gallery-item карточкасын көшіріп, src ішіндегі файл жолын өзгертіңіз.
+Интернеттегі сурет үшін толық https:// мекенжайын қолдануға болады.
+
+3) ВИДЕО ҚОСУ/АУЫСТЫРУ
+pages/videos.php файлын ашыңыз. Әр видео article class="video-card" блогымен берілген.
+YouTube сілтемесі: https://www.youtube.com/watch?v=VIDEO_ID
+iframe ішіне: https://www.youtube-nocookie.com/embed/VIDEO_ID
+VIDEO_ID орнына YouTube сілтемесіндегі кодты қойыңыз.
+
+Соңғы видео Qalam History арнасындағы «The Entire History of the Kazakh Khanate in 25 Minutes» фильмімен ауыстырылды. Ол ағылшын тілінде.
+
+4) ҚОЛДАНЫЛҒАН СУРЕТ ДЕРЕККӨЗДЕРІ
+Wikimedia Commons — https://commons.wikimedia.org/wiki/Category:Kazakh_Khans
+Керей хан ордені — https://commons.wikimedia.org/wiki/File:Астана,_нацмузей,_орден_Керей_хана.jpg
+Жәнібек хан санаты — https://commons.wikimedia.org/wiki/Category:Janybek_Khan
+Әбілқайыр хан — https://commons.wikimedia.org/wiki/Category:Abulkhair_Khan
+Абылай хан — https://commons.wikimedia.org/wiki/Category:Abylai_Khan
+Тәуке ханның хаты — https://commons.wikimedia.org/wiki/File:Тәуке_ханның_тобыл_воеводасы_Нарышкинге_хаты.png
+Кенесары хан ескерткіші — https://commons.wikimedia.org/wiki/File:Kenesary_monument,_Astana.jpg
+
+Ескерту: Wikimedia Commons файлдарының лицензиясы әр файлдың жеке парағында көрсетіледі. Сайтты жариялағанда автор мен лицензия шарттарын сақтаңыз.

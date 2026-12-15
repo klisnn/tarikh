@@ -1,0 +1,15 @@
+<?php
+require_once __DIR__ . '/../config/database.php'; $pageTitle='Тарихи іздеу'; $q=trim($_GET['q']??''); $results=[];
+if($q!==''){
+ $like='%'.$q.'%';
+ $st=$pdo->prepare('SELECT id,name,reign_period,short_info,biography,tribe_origin,photo_url FROM khans WHERE name LIKE ? OR biography LIKE ? OR short_info LIKE ? ORDER BY sort_order');$st->execute([$like,$like,$like]);foreach($st->fetchAll() as $r)$results[]=['type'=>'Хан','name'=>$r['name'],'info'=>$r['short_info'],'origin'=>$r['tribe_origin'],'photo'=>$r['photo_url'],'url'=>'khan.php?id='.$r['id']];
+ $st=$pdo->prepare('SELECT id,name,short_info,biography,category FROM historical_figures WHERE name LIKE ? OR biography LIKE ? OR short_info LIKE ?');$st->execute([$like,$like,$like]);foreach($st->fetchAll() as $r)$results[]=['type'=>$r['category']?:'Тұлға','name'=>$r['name'],'info'=>$r['biography']?:$r['short_info'],'origin'=>'','photo'=>'','url'=>'figures.php#figure-'.$r['id']];
+ $st=$pdo->prepare('SELECT id,name,short_info,location,date_label FROM battles WHERE name LIKE ? OR short_info LIKE ?');$st->execute([$like,$like]);foreach($st->fetchAll() as $r)$results[]=['type'=>'Соғыс / шайқас','name'=>$r['name'],'info'=>$r['short_info'].' '.$r['date_label'].' · '.$r['location'],'origin'=>'','photo'=>'','url'=>'battle.php?id='.$r['id']];
+ $st=$pdo->prepare('SELECT id,name,history,note FROM tribes WHERE name LIKE ? OR history LIKE ?');$st->execute([$like,$like]);foreach($st->fetchAll() as $r)$results[]=['type'=>'Ру','name'=>$r['name'],'info'=>$r['history'].' '.$r['note'],'origin'=>'','photo'=>'','url'=>'tribes.php#tribe-'.$r['id']];
+}
+include __DIR__ . '/../includes/header.php';
+?>
+<section class="page-hero"><p class="eyebrow">МҰРАҒАТТАН ІЗДЕУ</p><h1>Тарихи іздеу</h1><p>Хан, батыр, ру немесе шайқасты іздеңіз. Табылған жазба жеке мәліметтерімен көрсетіледі.</p></section><section class="content"><form class="search-form"><input name="q" value="<?= e($q) ?>" placeholder="Мысалы: Абылай хан"><button class="btn btn-gold">Іздеу</button></form>
+<?php if($q!==''): ?><h2 class="results-heading">«<?= e($q) ?>» бойынша нәтиже: <?= count($results) ?></h2><div class="search-results">
+<?php foreach($results as $r): ?><a class="search-result" href="<?= e($r['url']) ?>"><div class="search-result-image"><?php if(!empty($r['photo'])): ?><img src="<?= e($r['photo']) ?>" alt="<?= e($r['name']) ?>"><?php else: ?><span>✦</span><?php endif; ?></div><div><span class="meta"><?= e($r['type']) ?></span><h3><?= e($r['name']) ?></h3><p><?= e($r['info']) ?></p><?php if($r['origin']): ?><p><b>Шыққан тегі:</b> <?= e($r['origin']) ?></p><?php endif; ?><span class="small-btn">Толық ақпарат ↗</span></div></a><?php endforeach; ?></div><?php if(!$results): ?><p class="empty">Сәйкес дерек табылмады.</p><?php endif; ?><?php endif; ?></section>
+<?php include __DIR__ . '/../includes/footer.php'; ?>

@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/khans_photos.php';
+$id=(int)($_GET['id']??0); $stmt=$pdo->prepare('SELECT * FROM khans WHERE id=?'); $stmt->execute([$id]); $k=$stmt->fetch();
+if(!$k){http_response_code(404);$pageTitle='Хан табылмады';include __DIR__ . '/../includes/header.php';echo '<section class="content"><h1>Хан табылмады</h1><a href="khans.php">Хандарға қайту</a></section>';include __DIR__ . '/../includes/footer.php';exit;}
+$visual = $khanVisuals[$k['name']] ?? null;
+$pageTitle=$k['name'];include __DIR__ . '/../includes/header.php';
+?>
+<section class="content detail-page"><a class="back-link" href="khans.php">← Барлық хандарға қайту</a><div class="profile-layout"><div class="profile-photo"><?php if($visual): ?><img src="<?= e($visual['url']) ?>" alt="<?= e($k['name']) ?>"><small class="image-caption"><?= e($visual['caption']) ?></small><?php elseif(!empty($k['photo_url'])): ?><img src="<?= e($k['photo_url']) ?>" alt="<?= e($k['name']) ?>"><?php else: ?><div class="portrait-placeholder"><span>♛</span><small>Тарихи портреттің сенімді бейнесі табылмаған</small></div><?php endif; ?></div><article class="profile-copy"><p class="eyebrow">ҚАЗАҚ ХАНДЫҒЫНЫҢ БИЛЕУШІСІ</p><h1><?= e($k['name']) ?></h1><p class="meta"><?= e($k['reign_period']) ?></p><div class="profile-fact"><b>Шыққан тегі:</b> <?= e($k['tribe_origin'] ?: 'Жошы әулеті (төре)') ?></div><h2>Өмірбаяны</h2><p><?= nl2br(e($k['biography'])) ?></p><h2>Тарихи мұрасы</h2><p><?= nl2br(e($k['legacy'])) ?></p><p class="source-note">Ескерту: кейбір ерте кезең билеушілерінің замандас портреттері сақталмаған. Сондықтан кейбір беттерде портреттің орнына ханға қатысты тарихи құжат, музейлік бұйым немесе ескерткіш көрсетілген.</p><?php if($visual): ?><p class="source-note">Сурет дереккөзі: <a href="<?= e($visual['source']) ?>" target="_blank" rel="noopener">сурет алынған сайт</a>.</p><?php endif; ?></article></div></section>
+<?php include __DIR__ . '/../includes/footer.php'; ?>
